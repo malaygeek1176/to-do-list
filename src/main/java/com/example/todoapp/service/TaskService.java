@@ -2,6 +2,7 @@ package com.example.todoapp.service;
 
 
 import com.example.todoapp.entity.Task;
+import com.example.todoapp.exception.TaskNotFoundException;
 import com.example.todoapp.repository.TaskRepository;
 import org.springframework.stereotype.Service;
 
@@ -28,7 +29,7 @@ public class TaskService {
 
     //get task by id
     public Task getTaskById(Long id){
-        return repository.findById(id).orElseThrow(()-> new RuntimeException("Task Not Found"));
+        return repository.findById(id).orElseThrow(()-> new TaskNotFoundException("Task not found with ID: "+id));
     }
 
     //update task
@@ -44,6 +45,7 @@ public class TaskService {
 
     //delete task
     public void deleteTask(Long id){
-        repository.deleteById(id);
+        Task task = getTaskById(id);
+        repository.delete(task);
     }
 }
